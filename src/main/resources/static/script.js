@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-  const API_BASE = "http://localhost:8080/api";
+  const API_BASE = window.location.origin + "/api";
   const USER_ID = 1; // Prototip test kullanıcısı
   
   // --------------------------------------------------
