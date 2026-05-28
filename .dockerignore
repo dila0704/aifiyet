@@ -1,0 +1,32 @@
+# Build çıktıları
+target/
+
+# IDE dosyaları
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Git
+.git/
+.gitignore
+
+# OS dosyaları
+.DS_Store
+Thumbs.db
+
+# Docker dosyaları
+docker-compose.yml
+docker-compose*.yml
+Dockerfile
+.dockerignore
+
+# Dokümantasyon
+README.md
+HELP.md
+*.md
+
+# Environment dosyaları
+.env
+.env.*

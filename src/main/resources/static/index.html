@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malzeme Giriş Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          <h2>NutriChef AI</h2>
+          <p>Malzeme Yönetimi</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="index.html" class="active">Malzeme Girişi</a>
+        <a href="beslenme.html">Beslenme Takibi</a>
+        <a href="favoriler.html">Favoriler</a>
+        <a href="profil.html">Profil</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <h4>Bu ekran ne yapar?</h4>
+        <p>
+          Kullanıcı elindeki malzemeleri sisteme ekler, listeler, düzenler ve
+          tarif önerisi akışına hazır hale getirir.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">Malzeme Yönetimi / Kullanıcı Girişi / Ön Yüz</span>
+          <h1>Malzeme Giriş ve Yönetim Paneli</h1>
+          <p>
+            Kullanıcı elindeki ürünleri ekler, filtreler, düzenler ve tarif önerisi
+            süreci için hazır hale getirir.
+          </p>
+        </div>
+      </header>
+
+      <section class="overview-cards">
+        <div class="overview-card green-card">
+          <span>Toplam Malzeme</span>
+          <strong id="stat-total">0</strong>
+          <small>Sistemde kayıtlı ürün sayısı</small>
+        </div>
+
+        <div class="overview-card blue-card">
+          <span>Taze / Yeni Ürünler</span>
+          <strong id="stat-new">0</strong>
+          <small>Son eklenen malzemeler</small>
+        </div>
+
+        <div class="overview-card amber-card">
+          <span>Kategori Sayısı</span>
+          <strong id="stat-categories">0</strong>
+          <small>Kullanılan malzeme kategorileri</small>
+        </div>
+
+        <div class="overview-card accent-card">
+          <span>Tarif İçin Seçilen</span>
+          <strong id="stat-selected">0</strong>
+          <small>Öneri akışına gönderilecek ürünler</small>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+
+        <div class="panel form-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Yeni Malzeme Ekle</h2>
+              <p>Elindeki malzemeleri forma ekleyerek sisteme kaydet.</p>
+            </div>
+            <span class="panel-badge purple-badge">Form</span>
+          </div>
+
+          <form id="ingredientForm" class="ingredient-form">
+            <div class="form-grid">
+
+              <div class="form-group full">
+                <label for="ingredientName">Malzeme Adı</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">🥬</span>
+                  <input id="ingredientName" type="text" placeholder="Örn: Domates, Muz, Yulaf" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Kategori</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">📂</span>
+                  <select id="category">
+                    <option value="">Seçiniz</option>
+                    <option>Sebze</option>
+                    <option>Meyve</option>
+                    <option>Süt Ürünü</option>
+                    <option>Et / Tavuk / Balık</option>
+                    <option>Bakliyat</option>
+                    <option>Tahıl</option>
+                    <option>Baharat</option>
+                    <option>İçecek</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="storage">Saklama Yeri</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">🧊</span>
+                  <select id="storage">
+                    <option value="">Seçiniz</option>
+                    <option>Buzdolabı</option>
+                    <option>Dondurucu</option>
+                    <option>Kiler</option>
+                    <option>Mutfak Dolabı</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Miktar</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">🔢</span>
+                  <input id="amount" type="number" placeholder="Örn: 2" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="unit">Birim</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">⚖️</span>
+                  <select id="unit">
+                    <option value="">Seçiniz</option>
+                    <option>Adet</option>
+                    <option>Gram</option>
+                    <option>Kilogram</option>
+                    <option>Litre</option>
+                    <option>ml</option>
+                    <option>Paket</option>
+                    <option>Kaşık</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="expiryDate">Son Kullanma Tarihi</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">📅</span>
+                  <input id="expiryDate" type="date" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="quantityNote">Ek Not</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">📝</span>
+                  <input id="quantityNote" type="text" placeholder="Örn: Yarım paket, açık ürün" />
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="tags">Etiketler</label>
+                <div class="input-icon-wrap">
+                  <span class="input-icon">🏷️</span>
+                  <input id="tags" type="text" placeholder="Örn: vegan, kahvaltılık, glutensiz" />
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="ingredientImage">Malzeme Görseli</label>
+                <div class="input-icon-wrap file-wrap">
+                  <span class="input-icon">🖼️</span>
+                  <input id="ingredientImage" type="file" />
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="note">Açıklama</label>
+                <div class="input-icon-wrap textarea-wrap">
+                  <span class="input-icon textarea-icon">💬</span>
+                  <textarea id="note" placeholder="Örn: Organik ürün, kahvaltıda kullanılabilir"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="secondary-btn">Temizle</button>
+              <button type="submit" class="primary-btn">Malzemeyi Kaydet</button>
+            </div>
+
+            <p id="message"></p>
+          </form>
+        </div>
+
+        <div class="panel right-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Eklenen Malzemeler</h2>
+              <p>Malzemeleri ara, filtrele, düzenle ve tarif önerisi akışına hazırla.</p>
+            </div>
+            <span class="panel-badge blue-badge">Liste</span>
+          </div>
+
+          <div class="filter-row">
+            <div class="input-icon-wrap">
+              <span class="input-icon">🔍</span>
+              <input id="searchInput" type="text" placeholder="Malzeme ara..." />
+            </div>
+
+            <div class="input-icon-wrap">
+              <span class="input-icon">📂</span>
+              <select id="filterCategory">
+                <option value="">Tüm Kategoriler</option>
+                <option>Sebze</option>
+                <option>Meyve</option>
+                <option>Süt Ürünü</option>
+                <option>Et / Tavuk / Balık</option>
+                <option>Bakliyat</option>
+                <option>Tahıl</option>
+              </select>
+            </div>
+
+            <div class="input-icon-wrap">
+              <span class="input-icon">🧺</span>
+              <select id="filterStorage">
+                <option value="">Tüm Saklama Yerleri</option>
+                <option>Buzdolabı</option>
+                <option>Dondurucu</option>
+                <option>Kiler</option>
+                <option>Mutfak Dolabı</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="selection-card">
+            <div>
+              <h4>Tarif Önerisine Gönderilecek Seçimler</h4>
+              <p>Seçilen malzemeler daha sonra API tarafına gönderilebilir.</p>
+            </div>
+            <button class="primary-btn small-btn" id="btnGenerateRecipe" type="button">Tarif Önerisi Al</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Malzeme</th>
+                  <th>Kategori</th>
+                  <th>Miktar</th>
+                  <th>Saklama</th>
+                  <th>SKT</th>
+                  <th>Etiket</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientTableBody">
+                <tr>
+                  <td>Domates</td>
+                  <td>Sebze</td>
+                  <td>4 Adet</td>
+                  <td>Buzdolabı</td>
+                  <td>2026-04-12</td>
+                  <td><span class="tag">salata için</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="mini-btn" type="button">Düzenle</button>
+                      <button class="mini-btn danger-btn" type="button">Sil</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Yulaf</td>
+                  <td>Tahıl</td>
+                  <td>500 Gram</td>
+                  <td>Kiler</td>
+                  <td>2026-05-25</td>
+                  <td><span class="tag">kahvaltılık</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="mini-btn" type="button">Düzenle</button>
+                      <button class="mini-btn danger-btn" type="button">Sil</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Süt</td>
+                  <td>Süt Ürünü</td>
+                  <td>1 Litre</td>
+                  <td>Buzdolabı</td>
+                  <td>2026-04-08</td>
+                  <td><span class="tag">kahvaltı</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="mini-btn" type="button">Düzenle</button>
+                      <button class="mini-btn danger-btn" type="button">Sil</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bottom-note">
+            <h4>Frontend Notu</h4>
+            <p>
+              Bu arayüz yalnızca malzeme girişini ve yönetimini sağlar.
+              Tarif üretme işlemi backend/API entegrasyonu ile çalışacaktır.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div id="recipeModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="panel recipe-result-card modal-content">
+          
+          <button id="closeModalBtn" class="close-modal-btn" type="button" title="Kapat">✖</button>
+
+          <div class="recipe-header">
+            <div class="recipe-visual">
+              <span class="visual-icon">🍲</span>
+            </div>
+            <div class="recipe-title-wrap">
+              <span class="panel-badge purple-badge">✨ NutriChef AI Önerisi</span>
+              <h2 id="aiRecipeTitle">Fırınlanmış Baharatlı Somon ve Kış Sebzeleri</h2>
+              <p>Elindeki malzemelerle <strong>%90 eşleşme</strong> sağlandı!</p>
+            </div>
+          </div>
+
+          <div class="recipe-meta-bar">
+            <div class="meta-item">
+              <span class="meta-icon">⏱️</span>
+              <div>
+                <strong>35 Dk</strong>
+                <small>Hazırlık & Pişirme</small>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon">🔥</span>
+              <div>
+                <strong>420 kcal</strong>
+                <small>Porsiyon başına</small>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon">👨‍🍳</span>
+              <div>
+                <strong>Orta</strong>
+                <small>Zorluk Seviyesi</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-body-grid">
+            <div class="recipe-ingredients-list">
+              <h3>Kullanılacak Malzemeler</h3>
+              <ul>
+                <li><span class="check-icon">✔️</span> 2 adet Domates <em>(Sende var)</em></li>
+                <li><span class="check-icon">✔️</span> 1 Litre Süt <em>(Sende var)</em></li>
+                <li><span class="missing-icon">➕</span> 2 diş Sarımsak <em>(Ekstra)</em></li>
+                <li><span class="missing-icon">➕</span> Zeytinyağı ve Baharatlar</li>
+              </ul>
+            </div>
+
+            <div class="recipe-instructions-list">
+              <h3>Nasıl Yapılır?</h3>
+              <ol>
+                <li><strong>Ön Hazırlık:</strong> Fırını önceden 200 dereceye ayarlayın ve tepsiyi yağlayın.</li>
+                <li><strong>Sebzeler:</strong> Elinizdeki domatesleri küp küp doğrayın ve baharatlarla harmanlayın.</li>
+                <li><strong>Pişirme:</strong> Karışımı fırın tepsisine dizin ve yaklaşık 25 dakika üzeri kızarana kadar pişirin.</li>
+                <li><strong>Servis:</strong> Sıcak servis yapın. Afiyet olsun!</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="recipe-actions">
+            <button class="secondary-btn" id="btnRegenerate" type="button">🔄 Başka Bir Tarif Üret</button>
+            <button class="primary-btn" id="btnAddFavorite" type="button">⭐ Favorilere Ekle</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

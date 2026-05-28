@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favori Tariflerim | NutriChef AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          <h2>NutriChef AI</h2>
+          <p>Malzeme Yönetimi</p>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Malzeme Girişi</a>
+        <a href="beslenme.html">Beslenme Takibi</a>
+        <a href="favoriler.html" class="active">Favoriler</a>
+        <a href="profil.html">Profil</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">NutriChef / Favoriler</span>
+          <h1>Favori Tariflerim</h1>
+          <p>Kaydettiğin gurme lezzetler burada saklanır.</p>
+        </div>
+      </header>
+
+      <section class="favorites-grid" id="favoritesGrid">
+        <!-- JS tarafından doldurulacak -->
+      </section>
+    </main>
+  </div>
+
+  <div id="recipeModal" class="modal-overlay" style="display: none;">
+    <div class="panel recipe-result-card modal-content">
+      <button id="closeModal" class="close-modal-btn">✖</button>
+      <div class="recipe-header">
+        <div class="recipe-visual">🍲</div>
+        <div class="recipe-title-wrap">
+          <span class="panel-badge purple-badge">✨ Favori Tarif Detayı</span>
+          <h2 id="modalRecipeTitle">Tarif Detayı</h2>
+          <p>NutriChef AI tarafından senin için optimize edildi.</p>
+        </div>
+      </div>
+      <div class="recipe-meta-bar">
+        <div class="meta-item"><strong>-</strong><small>Süre</small></div>
+        <div class="meta-item"><strong>-</strong><small>Kalori</small></div>
+        <div class="meta-item"><strong>Orta</strong><small>Zorluk</small></div>
+      </div>
+      <div class="recipe-body-grid">
+        <div class="recipe-ingredients-list">
+          <h3>Malzemeler</h3>
+          <ul id="modalIngredients">
+            <li>✔️ Malzeme listesi yükleniyor...</li>
+          </ul>
+        </div>
+        <div class="recipe-instructions-list">
+          <h3>Hazırlanışı</h3>
+          <p id="modalInstructions">Yapılış adımları burada yer alacak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
