@@ -1502,3 +1502,111 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+ * KAPSAMLI RESPONSIVE DÜZENLEMELER
+ * (dosya sonunda olduğu için önceki kuralları geçersiz kılar)
+ * ============================================================ */
+
+/* Yatay taşmayı kökten engelle */
+html, body { max-width: 100%; overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+
+/* KÖK NEDEN DÜZELTMESİ:
+   Grid/flex öğelerinin varsayılan min-width:auto değeri, geniş bir tablonun
+   tüm yerleşimi viewport'tan geniş yapmasına (kaymalara) yol açıyordu.
+   min-width:0 ile öğeler daralabilir; geniş tablo kendi sarmalayıcısında kayar. */
+.main-content { min-width: 0; }
+.dashboard-grid > *,
+.bento-layout > *,
+.beslenme-grid > * { min-width: 0; }
+.panel,
+.bento-item { min-width: 0; }
+.table-wrapper { max-width: 100%; }
+
+/* Favori kartları çok dar ekranda taşmasın */
+.favorites-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+/* ---- Laptop / küçük masaüstü ---- */
+@media (max-width: 1200px) {
+  .bento-layout { grid-template-columns: repeat(2, 1fr); }
+  .main-chart-panel,
+  .donut-panel,
+  .span-2,
+  .span-1 { grid-column: span 2; } /* 2 sütunlu ızgarada tam genişlik */
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 950px) {
+  /* Sidebar'ı üstte yatay bir menü çubuğuna dönüştür.
+     Satır 1: marka (sol) + kullanıcı (sağ). Satır 2: menü (tam genişlik). */
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    padding: 14px 20px;
+  }
+  .brand { order: 1; }
+  .sidebar-user {
+    order: 2;
+    margin: 0 0 0 auto;                         /* sağa yasla (1. satır) */
+    padding-top: 0;
+    border-top: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sidebar-user-info { margin-bottom: 0; }
+  .logout-btn { width: auto; padding: 9px 14px; }
+  .menu {
+    order: 3;
+    flex-basis: 100%;                           /* her zaman kendi satırı */
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .menu a { padding: 10px 14px; }
+  .sidebar-note { display: none; }            /* mobilde açıklama notlarını gizle */
+
+  .main-content { padding: 22px; }
+  .topbar h1 { font-size: 28px; }
+}
+
+/* ---- Telefon ---- */
+@media (max-width: 680px) {
+  .main-content { padding: 16px; }
+  .topbar h1 { font-size: 23px; }
+  .topbar p { font-size: 14px; }
+
+  /* Tüm çoklu sütunlu ızgaralar tek sütun */
+  .overview-cards,
+  .dashboard-grid,
+  .form-grid,
+  .filter-row,
+  .beslenme-grid,
+  .bento-layout { grid-template-columns: 1fr; }
+
+  .main-chart-panel,
+  .donut-panel,
+  .span-2,
+  .span-1 { grid-column: span 1; }
+
+  .overview-card { padding: 18px; }
+  .panel { padding: 18px; }
+  .bento-item { padding: 18px; }
+
+  /* Sidebar: marka + menü alta sığsın */
+  .sidebar-user-text span { display: none; } /* dar ekranda e-postayı gizle */
+  .brand h2 { font-size: 19px; }
+  .brand-icon { width: 48px; height: 48px; font-size: 22px; }
+
+  /* Hızlı öğün formundaki yan yana seçimler alt alta */
+  .beslenme-grid .input-group { min-width: 100% !important; }
+
+  .modal-content { width: 94%; padding: 18px; }
+  .kpi-body h2 { font-size: 26px; }
+}

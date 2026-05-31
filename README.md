@@ -1,118 +1,147 @@
-# Yapay Zekâ Destekli Tarif ve Beslenme Takip Sistemi
+# 🥗 AIfiyet — Yapay Zekâ Destekli Tarif ve Beslenme Takip Sistemi
 
-## 📌 Proje Hakkında
-Günümüzde sağlıklı beslenme, bireylerin yaşam kalitesini doğrudan etkileyen en önemli faktörlerden biridir. Ancak birçok kişi günlük beslenme planı oluşturma, kalori takibi yapma ve dengeli bir diyet sürdürme konusunda zorluk yaşamaktadır.
+**AIfiyet**, kullanıcıların ellerindeki malzemelerle yapay zekâ destekli tarif önerileri almasını, günlük beslenmelerini takip etmelerini ve favori tariflerini yönetmelerini sağlayan bir web uygulamasıdır.
 
-Bu proje, kullanıcıların beslenme alışkanlıklarını daha bilinçli bir şekilde yönetmelerine yardımcı olmak amacıyla geliştirilmiş **yapay zekâ destekli bir tarif ve beslenme takip sistemidir**.
-
-Sistem sayesinde kullanıcılar:
-- Günlük tükettikleri besinleri kaydedebilir
-- Kalori ve besin değerlerini analiz edebilir
-- Sahip oldukları malzemelere göre tarif önerileri alabilir
-- Kişisel hedeflerine uygun beslenme planları oluşturabilir
-
-Ayrıca sistem, kullanıcı verilerini analiz ederek **kişiselleştirilmiş öneriler sunar** ve gıda israfını azaltmaya katkı sağlar.
+> İsim, "Afiyet olsun" ile "AI" (yapay zekâ) kelimelerinin birleşiminden gelir.
 
 ---
 
-## 👥 Proje Ekibi
+## ✨ Özellikler
 
-- **Furkan Coşkun**  
-  *Backend Geliştirme & Veritabanı Mimarisi*  
-  API geliştirme, veritabanı tasarımı, ORM ve Repository Pattern implementasyonu  
-
-- **Dila Alpay**  
-  *Frontend Geliştirme & Kullanıcı Deneyimi (UI/UX)*  
-  Kullanıcı arayüzü tasarımı, form yapıları ve kullanıcı etkileşimleri  
-
-- **Mustafa Mirza Kılıç**  
-  *Yapay Zekâ Entegrasyonu & DevOps Süreçleri*  
-  AI entegrasyonu, öneri sistemi geliştirme ve CI/CD süreçleri  
-
----
-
-## 🚀 Temel Özellikler
-
-### 🍽️ Beslenme Takibi
-- Günlük yemek ekleme
-- Kalori ve besin değeri hesaplama
-- Geçmiş beslenme kayıtlarını görüntüleme
-
-### 🤖 Yapay Zekâ Destekli Tarif Önerisi
-- Kullanıcının elindeki malzemelere göre tarif önerisi
-- Kullanıcı hedeflerine uygun öneriler (kilo verme, sağlıklı yaşam vb.)
-- Dinamik ve kişiselleştirilmiş içerik üretimi
-
-### ♻️ Gıda İsrafını Önleme
-- Mevcut malzemelerle tarif oluşturma
-- Kullanılmayan ürünlerin değerlendirilmesi
-
-### 📊 Analiz ve Raporlama
-- Günlük kalori takibi
-- Besin değeri analizi
-- Basit raporlama sistemi
+- **👤 Kullanıcı Hesapları** — Kayıt olma, giriş/çıkış ve oturum yönetimi. Şifreler PBKDF2 (HMAC-SHA256) ile hash'lenerek saklanır.
+- **🔒 Kullanıcıya Özel Veri** — Her kullanıcı yalnızca kendi eklediği malzemeleri, favorilerini ve beslenme kayıtlarını görür.
+- **🤖 Yapay Zekâ Tarif Önerisi** — Google Gemini API ile, girilen malzemelere göre tarif + besin değeri üretimi (güvenlik kontrolü dahil: yenmeyen/tehlikeli girdileri reddeder).
+- **📦 Malzeme Yönetimi** — Malzeme ekleme, listeleme, filtreleme ve silme.
+- **⭐ Favori Tarifler** — Üretilen tarifleri favorilere kaydetme ve detaylarını görüntüleme.
+- **🍽️ Günlük Beslenme Takibi** — Öğün ekleme ve günlük kalori/protein/karbonhidrat/yağ takibi.
+- **📊 Performans Panosu** — Haftalık makro dağılımı, günlük makro donut grafiği, kritik stok uyarıları ve hedef ilerlemesi.
+- **📱 Duyarlı (Responsive) Arayüz** — Masaüstü, tablet ve telefon ekranlarına uyumlu.
 
 ---
 
 ## 🏗️ Mimari ve Teknolojiler
 
-### 🔧 Yazılım Mimarisi
-- Katmanlı mimari (Controller → Service → Repository → Database)
-- Repository Pattern
-- ORM (Entity Framework Core)
+**Backend**
+- Java 17, Spring Boot 4
+- Spring Web (MVC) — REST API
+- Spring Data JPA / Hibernate — ORM
+- PostgreSQL — veritabanı
+- Katmanlı mimari: `Controller → Service → Repository → Entity`
+- Oturum tabanlı kimlik doğrulama (`HttpSession`) + `HandlerInterceptor` ile korumalı uçlar
+- `@RestControllerAdvice` ile merkezi hata yönetimi (anlamlı JSON hata yanıtları)
 
-### 🗄️ Veritabanı
-- PostgreSQL / SQL Server
-- Migration yönetimi
-- İlişkisel veritabanı modeli (User, Meal, Food, Recipe)
+**Frontend**
+- Vanilla HTML / CSS / JavaScript (framework yok)
+- `fetch` ile REST API entegrasyonu
+- Oturum kontrolü ve yönlendirme (`auth.js`)
 
-### 🌐 Frontend
-- Kullanıcı dostu arayüz
-- Form tabanlı veri girişleri
-- API entegrasyonu
+**Yapay Zekâ**
+- Google Gemini API (`gemini-2.5-flash`) ile dinamik tarif ve besin değeri üretimi
 
-### 🤖 Yapay Zekâ
-- OpenAI API ile tarif öneri sistemi
-- Kullanıcı girdilerine göre dinamik içerik üretimi
-
-### 🔄 DevOps & CI/CD
-- GitHub Actions ile otomatik build ve test
-- Pull Request sonrası kontrol süreçleri
-- Otomatik deployment (Render / Railway)
-
-### 📋 Proje Yönetimi
-- Jira Kanban Board
-- Agile (Çevik) geliştirme yaklaşımı
-- Epic / Story / Task bazlı iş takibi
-
-### 🔀 Sürüm Kontrolü
-- Git & GitHub
-- Feature branch yapısı
-- Pull Request & Code Review zorunluluğu
+**DevOps**
+- Docker & Docker Compose (uygulama + PostgreSQL)
+- Maven Wrapper (`mvnw`)
 
 ---
 
-## 🛠️ Geliştirme İş Akışı
+## 📁 Proje Yapısı
 
-1. Tüm görevler Jira Kanban panosunda yönetilir  
-2. Her yeni özellik için `main` branch üzerinden feature branch oluşturulur: feature/ozellik-adi
-3. Geliştirme sürecinde düzenli commit yapılır  
-4. Geliştirme tamamlandıktan sonra Pull Request (PR) açılır  
-5. En az bir takım üyesi tarafından Code Review yapılır  
-6. Onaylanan PR, `main` branch'e merge edilir  
-7. Merge sonrası CI/CD pipeline çalışır ve sistem deploy edilir  
+```
+src/main/java/com/yzdtvbts/backend/
+├── config/        # Oturum koruma interceptor'ı, WebMvc yapılandırması
+├── controller/    # REST uçları (Auth, Ingredient, Recipe, Favorite, Nutrition, Dashboard, Stats)
+├── service/       # İş mantığı (AuthService, IngredientService, TarifUreticiService, ...)
+├── repository/    # Spring Data JPA arayüzleri
+├── entity/        # JPA varlıkları (Kullanici, Ingredient, Recipe, DailyNutritionLog)
+├── dto/           # Veri transfer nesneleri
+├── exception/     # ApiException + GlobalExceptionHandler
+└── util/          # PasswordUtil (PBKDF2 şifre hash'leme)
+
+src/main/resources/static/   # Frontend (giris, kayit, index, beslenme, favoriler, profil + auth.js, script.js, style.css)
+```
 
 ---
 
-## 🎯 Proje Hedefi
+## 🚀 Kurulum ve Çalıştırma
 
-- Kullanıcıların sağlıklı beslenme alışkanlıkları kazanmasını sağlamak  
-- Beslenme takibini kolaylaştırmak  
-- Yapay zekâ ile kişiselleştirilmiş öneriler sunmak  
-- Gıda israfını azaltmak  
+### Gereksinimler
+- Java 17+
+- PostgreSQL (yerel) **veya** Docker
+- Google Gemini API anahtarı ([buradan alınır](https://aistudio.google.com/app/apikey))
+
+### 1) Ortam değişkenlerini ayarla
+`.env.example` dosyasını kopyalayıp kendi değerlerinle doldur:
+
+```bash
+cp .env.example .env
+```
+
+`.env` içinde en az şunları ayarla:
+```
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=beslenme_db
+DB_USERNAME=postgres
+DB_PASSWORD=<kendi_sifren>
+GEMINI_API_KEY=<kendi_gemini_anahtarin>
+```
+
+> ⚠️ `.env` dosyası gizli bilgi içerir ve `.gitignore` ile takip dışıdır; **asla** depoya gönderme.
+
+### 2a) Docker ile çalıştırma (önerilen)
+Uygulamayı ve veritabanını tek komutla başlatır:
+```bash
+docker compose up --build
+```
+
+### 2b) Yerel çalıştırma
+PostgreSQL'in çalıştığından emin ol, ardından:
+```bash
+./mvnw spring-boot:run
+```
+
+### 3) Uygulamayı aç
+Tarayıcıdan: **http://localhost:8080**
+Seni giriş ekranına yönlendirir; kayıt olup kullanmaya başlayabilirsin.
+
+---
+
+## 🔌 Başlıca API Uçları
+
+| Metot | Uç | Açıklama |
+|-------|-----|----------|
+| POST | `/api/auth/register` | Kayıt ol |
+| POST | `/api/auth/login` | Giriş yap |
+| POST | `/api/auth/logout` | Çıkış yap |
+| GET  | `/api/auth/me` | Oturumdaki kullanıcı |
+| GET/POST/DELETE | `/api/ingredients` | Malzeme listele / ekle / sil (kullanıcıya özel) |
+| POST | `/api/tarifler/uret` | Malzemelerden AI tarifi üret |
+| GET/POST/DELETE | `/api/favorites` | Favori tarifleri yönet |
+| POST | `/api/nutrition/log` | Öğün kaydet |
+| GET  | `/api/nutrition/summary` | Günlük besin özeti |
+| GET  | `/api/dashboard/summary` | Performans panosu verisi |
+
+> `/api/auth/**` dışındaki tüm uçlar giriş yapılmasını gerektirir.
+
+---
+
+## 🧪 Testler
+
+```bash
+./mvnw test
+```
+
+> Not: `@SpringBootTest` ile yazılan `contextLoads` testi çalışan bir veritabanı bağlantısı gerektirir. Servis birim testleri (Mockito) veritabanı olmadan çalışır.
+
+---
+
+## 👥 Proje Ekibi
+
+- **Furkan Coşkun** — Backend Geliştirme & Veritabanı Mimarisi
+- **Dila Alpay** — Frontend Geliştirme & Kullanıcı Deneyimi (UI/UX)
+- **Mustafa Mirza Kılıç** — Yapay Zekâ Entegrasyonu & DevOps
 
 ---
 
 ## 📌 Not
-
-Bu proje, Yazılım Mühendisliği dersi kapsamında Agile metodolojiler kullanılarak takım çalışması ile geliştirilmektedir.
+Bu proje, Yazılım Mühendisliği dersi kapsamında Agile metodolojiler kullanılarak takım çalışmasıyla geliştirilmektedir.
