@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analiz ve Profil | NutriChef AI</title>
+  <title>Analiz ve Profil | AIfiyet</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -14,7 +14,7 @@
       <div class="brand">
         <div class="brand-icon">🥗</div>
         <div>
-          <h2>NutriChef AI</h2>
+          <h2>AIfiyet</h2>
           <p>Yapay Zeka Mutfak</p>
         </div>
       </div>
@@ -37,7 +37,7 @@
     <main class="main-content">
       <header class="topbar">
         <div>
-          <span class="breadcrumb">NutriChef / Analiz</span>
+          <span class="breadcrumb">AIfiyet / Analiz</span>
           <h1>Performans Panosu</h1>
         </div>
         <div class="topbar-actions">
@@ -47,7 +47,7 @@
             </div>
             <div class="user-info">
               <span class="user-name" id="userName">Yükleniyor...</span>
-              <span class="user-role"><i class="fa-solid fa-crown"></i> Pro Üye</span>
+              <span class="user-role">Üye</span>
             </div>
           </div>
         </div>
@@ -58,7 +58,6 @@
         <div class="bento-item kpi-card">
           <div class="kpi-header">
             <div class="kpi-icon purple-glow"><i class="fa-solid fa-robot"></i></div>
-            <span class="badge positive">+12%</span>
           </div>
           <div class="kpi-body">
             <h3>Üretilen/Favori Tarif</h3>
@@ -73,7 +72,6 @@
         <div class="bento-item kpi-card">
           <div class="kpi-header">
             <div class="kpi-icon green-glow"><i class="fa-solid fa-leaf"></i></div>
-            <span class="badge positive">+5%</span>
           </div>
           <div class="kpi-body">
             <h3>Sağlıklı Seçim Skoru</h3>
@@ -88,7 +86,6 @@
         <div class="bento-item kpi-card">
           <div class="kpi-header">
             <div class="kpi-icon blue-glow"><i class="fa-solid fa-fire"></i></div>
-            <span class="badge neutral">-2%</span>
           </div>
           <div class="kpi-body">
             <h3>Ort. Kalori</h3>
@@ -103,7 +100,6 @@
         <div class="bento-item kpi-card">
           <div class="kpi-header">
             <div class="kpi-icon orange-glow"><i class="fa-solid fa-box-open"></i></div>
-            <span class="badge warning">3 Ürün</span>
           </div>
           <div class="kpi-body">
             <h3>Aktif Malzeme Stoğu</h3>
@@ -115,11 +111,11 @@
           </div>
         </div>
 
-        <div class="bento-item main-chart-panel span-2">
+        <div class="bento-item main-chart-panel span-3">
           <div class="panel-header-pro">
             <div>
               <h3>Haftalık Makro Dağılımı</h3>
-              <p>Son 7 gündeki tüketim trendin.</p>
+              <p>Son 7 gündeki protein ve karbonhidrat tüketimin.</p>
             </div>
             <select class="pro-select"><option>Bu Hafta</option></select>
           </div>
@@ -137,38 +133,20 @@
 
         <div class="bento-item donut-panel span-1">
           <div class="panel-header-pro">
-            <h3>Kategori Dağılımı</h3>
+            <h3>Bugünkü Makro Dağılımı</h3>
           </div>
           <div class="donut-chart-wrap">
-            <div class="donut-chart">
+            <div class="donut-chart" id="macroDonut">
               <div class="donut-inner">
-                <strong>%45</strong>
-                <span>Protein</span>
+                <strong id="donutTopValue">%0</strong>
+                <span id="donutTopLabel">Protein</span>
               </div>
             </div>
           </div>
           <div class="donut-legend">
-            <div class="d-leg-item"><span class="dot" style="background:#6366f1;"></span> Protein (%45)</div>
-            <div class="d-leg-item"><span class="dot" style="background:#10b981;"></span> Sebze (%35)</div>
-            <div class="d-leg-item"><span class="dot" style="background:#f59e0b;"></span> Yağlar (%20)</div>
-          </div>
-        </div>
-
-        <div class="bento-item log-panel span-1">
-          <div class="panel-header-pro"><h3>Aktivite</h3></div>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="tl-icon bg-emerald"><i class="fa-solid fa-check"></i></div>
-              <div class="tl-content"><h4>Hedef Başarısı</h4><p>Yeşillik hedefine ulaşıldı.</p><span class="tl-time">2 saat önce</span></div>
-            </div>
-            <div class="timeline-item">
-              <div class="tl-icon bg-indigo"><i class="fa-solid fa-utensils"></i></div>
-              <div class="tl-content"><h4>Tarif Üretildi</h4><p>Fırın Somon kaydedildi.</p><span class="tl-time">5 saat önce</span></div>
-            </div>
-            <div class="timeline-item">
-              <div class="tl-icon bg-rose"><i class="fa-solid fa-triangle-exclamation"></i></div>
-              <div class="tl-content"><h4>Stok Uyarısı</h4><p>Süt tükenmek üzere.</p><span class="tl-time">Dün</span></div>
-            </div>
+            <div class="d-leg-item"><span class="dot" style="background:#6366f1;"></span> Protein (<span id="legProtein">%0</span>)</div>
+            <div class="d-leg-item"><span class="dot" style="background:#10b981;"></span> Karbonhidrat (<span id="legCarbs">%0</span>)</div>
+            <div class="d-leg-item"><span class="dot" style="background:#f59e0b;"></span> Yağ (<span id="legFat">%0</span>)</div>
           </div>
         </div>
 
@@ -205,6 +183,7 @@
       </div>
     </main>
   </div>
+  <script src="auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

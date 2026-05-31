@@ -1,5 +1,6 @@
 package com.yzdtvbts.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -12,7 +13,7 @@ public class Ingredient {
 
     @Column(nullable = false)
     private String name;
-    
+
     private String category;
     private String storage;
     private Double amount;
@@ -20,18 +21,24 @@ public class Ingredient {
     private String expiryDate;
     private String tags;
 
-    // Boş Constructor (JPA için zorunlu)
+    // Her malzeme, onu ekleyen kullanıcıya aittir (kullanıcıya özel listeleme için)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "kullanici_id")
+    @JsonIgnore
+    private Kullanici kullanici;
+
     public Ingredient() {
     }
 
-    // Dolu Constructor
     public Ingredient(String name) {
         this.name = name;
     }
 
-    // Getter ve Setter metotları
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public Kullanici getKullanici() { return kullanici; }
+    public void setKullanici(Kullanici kullanici) { this.kullanici = kullanici; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

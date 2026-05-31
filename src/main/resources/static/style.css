@@ -1287,3 +1287,218 @@ tbody tr:hover {
 .goal-info strong { color: var(--text-main); }
 .goal-bar { height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
 .goal-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+
+/* ============================================================
+ * Giriş / Kayıt Sayfaları
+ * ============================================================ */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 36px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.auth-brand h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  color: var(--text-main);
+}
+
+.auth-brand p {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -0.4px;
+}
+
+.auth-subtitle {
+  margin: 0 0 26px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-message {
+  margin: 0;
+  min-height: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.auth-message.error {
+  color: var(--rose);
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.auth-switch a {
+  color: var(--indigo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+ * Sidebar Kullanıcı Kutusu + Çıkış Butonu
+ * ============================================================ */
+.sidebar-user {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  z-index: 1;
+}
+
+.sidebar-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sidebar-user-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  background: linear-gradient(135deg, var(--emerald), var(--indigo));
+}
+
+.sidebar-user-text {
+  overflow: hidden;
+}
+
+.sidebar-user-text strong {
+  display: block;
+  font-size: 14px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-text span {
+  display: block;
+  font-size: 12px;
+  color: #aebbcd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #edf3fb;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+/* ============================================================
+ * Beslenme Takibi — Hızlı Öğün Ekle / Günün Özeti yerleşimi
+ * ============================================================ */
+.beslenme-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.beslenme-grid .bento-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-weight: 700;
+  color: #334255;
+  font-size: 14px;
+}
+
+.custom-input {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fcfdff 0%, #f8fbfe 100%);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(91, 109, 247, 0.12);
+}
+
+@media (max-width: 900px) {
+  .beslenme-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -30,16 +30,17 @@ public class DashboardService {
         this.nutritionService = nutritionService;
     }
 
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public DashboardDto getDashboardSummary(Long userId) {
         DashboardDto dto = new DashboardDto();
-        
+
         // 1. Total Favorites & User Info
-        Kullanici kullanici = getOrCreateTestUser();
+        Kullanici kullanici = getUser(userId);
         dto.setUserName(kullanici.getAd());
         dto.setTotalFavorites(kullanici.getFavoriTarifler() != null ? kullanici.getFavoriTarifler().size() : 0);
 
-        // 2. Active Ingredients & Critical Stock
-        List<Ingredient> allIngredients = ingredientRepository.findAll();
+        // 2. Active Ingredients & Critical Stock (yalnızca bu kullanıcının malzemeleri)
+        List<Ingredient> allIngredients = ingredientRepository.findByKullaniciIdOrderByIdDesc(userId);
         dto.setActiveIngredients(allIngredients.size());
         
         List<Ingredient> critical = allIngredients.stream()
@@ -73,6 +74,10 @@ public class DashboardService {
         dto.setWeeklyMacros(weeklyMacros);
         dto.setAverageCalories(weeklyLogs.isEmpty() ? 0 : totalCals / 7);
 
+        // Sağlık skoru: son 7 günde öğün kaydı yapılan gün sayısına göre takip düzenliliği
+        int trackedDays = logsByDate.size();
+        dto.setHealthScore((int) Math.round((trackedDays / 7.0) * 100));
+
         // 4. Daily Progress
         DailyNutritionSummaryDto todaySummary = nutritionService.getDailySummary(userId, today);
         dto.setDailyProgress(todaySummary);
@@ -80,15 +85,11 @@ public class DashboardService {
         return dto;
     }
 
-    private Kullanici getOrCreateTestUser() {
-        List<Kullanici> users = kullaniciRepository.findAll();
-        if (!users.isEmpty()) {
-            return users.get(0);
+    private Kullanici getUser(Long userId) {
+        if (userId == null) {
+            throw com.yzdtvbts.backend.exception.ApiException.badRequest("Kullanıcı kimliği belirtilmedi.");
         }
-        Kullanici newKullanici = new Kullanici();
-        newKullanici.setAd("Test Kullanıcısı");
-        newKullanici.setEposta("test_" + System.currentTimeMillis() + "@test.com");
-        newKullanici.setSifre("1234");
-        return kullaniciRepository.save(newKullanici);
+        return kullaniciRepository.findById(userId)
+                .orElseThrow(() -> com.yzdtvbts.backend.exception.ApiException.notFound("Kullanıcı bulunamadı."));
     }
 }

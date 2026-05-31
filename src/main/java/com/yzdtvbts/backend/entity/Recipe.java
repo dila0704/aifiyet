@@ -22,7 +22,7 @@ public class Recipe {
     // YENİ EKLENEN KISIM: Tarif ile Malzeme arasındaki bağlantı
     @ManyToMany
     @JoinTable(
-            name = "recipe_ingredients", // Ara tablomuzun adı
+            name = "recipe_ingredients",
             joinColumns = @JoinColumn(name = "recipe_id"),
             inverseJoinColumns = @JoinColumn(name = "ingredient_id")
     )

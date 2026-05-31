@@ -26,8 +26,10 @@ public class NutritionService {
     }
 
     public DailyNutritionLog logMeal(Long userId, Long recipeId, String ogunTipi) {
-        Kullanici kullanici = kullaniciRepository.findById(userId).orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
-        Recipe recipe = recipeRepository.findById(recipeId).orElseThrow(() -> new RuntimeException("Tarif bulunamadı"));
+        Kullanici kullanici = kullaniciRepository.findById(userId)
+                .orElseThrow(() -> com.yzdtvbts.backend.exception.ApiException.notFound("Kullanıcı bulunamadı"));
+        Recipe recipe = recipeRepository.findById(recipeId)
+                .orElseThrow(() -> com.yzdtvbts.backend.exception.ApiException.notFound("Tarif bulunamadı. Lütfen önce favorilerinize bir tarif ekleyin."));
 
         DailyNutritionLog log = new DailyNutritionLog();
         log.setKullanici(kullanici);

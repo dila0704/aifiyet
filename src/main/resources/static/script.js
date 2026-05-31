@@ -1,6 +1,8 @@
-document.addEventListener("DOMContentLoaded", function() {
+// auth.js oturumu doğruladıktan sonra "auth:ready" olayını tetikler ve
+// giriş yapan gerçek kullanıcıyı (id, ad, eposta) detay olarak gönderir.
+document.addEventListener("auth:ready", function(authEvent) {
   const API_BASE = window.location.origin + "/api";
-  const USER_ID = 1; // Prototip test kullanıcısı
+  const USER_ID = authEvent.detail.id; // Giriş yapan gerçek kullanıcı
   
   // --------------------------------------------------
   // 1. INGREDIENT MANAGEMENT (index.html)
@@ -202,10 +204,12 @@ document.addEventListener("DOMContentLoaded", function() {
   // 3. FAVORITES PAGE (favoriler.html)
   // --------------------------------------------------
   const favoritesGrid = document.getElementById("favoritesGrid");
+  let favoriteRecipes = []; // Detay modalı için tariflerin hafızada tutulması
   if (favoritesGrid) {
     fetch(`${API_BASE}/favorites?userId=${USER_ID}`)
       .then(res => res.json())
       .then(data => {
+        favoriteRecipes = data;
         favoritesGrid.innerHTML = "";
         if (data.length === 0) {
           favoritesGrid.innerHTML = "<p>Henüz favori tarifiniz yok.</p>";
@@ -215,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function() {
           const card = document.createElement("div");
           card.className = "favorite-card";
           card.innerHTML = `
-            <div class="fav-card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="fav-card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); cursor: pointer;" data-detail="${recipe.id}">
               <span class="fav-badge">⭐ Favori</span>
             </div>
             <div class="fav-card-body">
@@ -227,9 +231,11 @@ document.addEventListener("DOMContentLoaded", function() {
               </div>
             </div>
             <div class="fav-card-footer">
+              <button class="mini-btn" onclick="showFavDetail(${recipe.id})">👁️ Detay</button>
               <button class="mini-btn danger-btn" onclick="removeFav(${recipe.id})">🗑️ Kaldır</button>
             </div>
           `;
+          card.querySelector("[data-detail]").addEventListener("click", () => window.showFavDetail(recipe.id));
           favoritesGrid.appendChild(card);
         });
       })
@@ -237,6 +243,42 @@ document.addEventListener("DOMContentLoaded", function() {
         console.error("Favoriler yüklenirken hata oluştu:", err);
         favoritesGrid.innerHTML = `<p style="color:red;">Veriler yüklenirken bir hata oluştu: ${err.message}</p>`;
       });
+  }
+
+  // Favori tarif detay modalını doldur ve göster
+  window.showFavDetail = function(id) {
+    const recipe = favoriteRecipes.find(r => r.id === id);
+    const modal = document.getElementById("recipeModal");
+    if (!recipe || !modal) return;
+
+    document.getElementById("modalRecipeTitle").textContent = recipe.ad;
+
+    const metas = modal.querySelectorAll(".recipe-meta-bar .meta-item strong");
+    if (metas.length >= 2) {
+      metas[0].textContent = (recipe.sureDk || 0) + " dk";
+      metas[1].textContent = (recipe.kalori || 0) + " kcal";
+    }
+
+    const ingList = document.getElementById("modalIngredients");
+    const malzemeler = recipe.malzemelerListesi || [];
+    ingList.innerHTML = malzemeler.length
+      ? malzemeler.map(m => `<li>✔️ ${m}</li>`).join("")
+      : "<li>Malzeme bilgisi bulunmuyor.</li>";
+
+    const instr = document.getElementById("modalInstructions");
+    const adimlar = recipe.adimAdimTarif || [];
+    instr.innerHTML = adimlar.length
+      ? "<ol style='padding-left: 20px; margin: 0;'>" + adimlar.map(s => `<li style="margin-bottom: 8px;">${s}</li>`).join("") + "</ol>"
+      : (recipe.hazirlanis || "Yapılış adımı bulunmuyor.");
+
+    modal.style.display = "flex";
+  };
+
+  const closeFavModal = document.getElementById("closeModal");
+  if (closeFavModal) {
+    closeFavModal.addEventListener("click", () => {
+      document.getElementById("recipeModal").style.display = "none";
+    });
   }
 
   window.removeFav = function(id) {
@@ -260,6 +302,12 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById("kpi-ingredients").textContent = data.activeIngredients;
         document.getElementById("kpi-calories").textContent = data.averageCalories;
         document.getElementById("kpi-calories-bar").style.width = Math.min((data.averageCalories / 2000) * 100, 100) + "%";
+
+        // Sağlıklı Seçim Skoru (haftalık takip düzenliliği)
+        const healthEl = document.getElementById("kpi-health");
+        const healthBar = document.getElementById("kpi-health-bar");
+        if (healthEl) healthEl.textContent = "%" + (data.healthScore || 0);
+        if (healthBar) healthBar.style.width = Math.min(data.healthScore || 0, 100) + "%";
         
         // Critical Stock Table
         const stockTable = document.getElementById("criticalStockTable");
@@ -272,6 +320,28 @@ document.addEventListener("DOMContentLoaded", function() {
               <td><span class="badge warning">Azalıyor</span></td>
             </tr>
           `).join("");
+        }
+
+        // Bugünkü Makro Dağılımı (Donut) — gerçek verilere göre
+        const donut = document.getElementById("macroDonut");
+        if (donut && data.dailyProgress) {
+          const p = data.dailyProgress;
+          const toplam = (p.toplamProtein || 0) + (p.toplamKarbonhidrat || 0) + (p.toplamYag || 0);
+          const yuzde = (deger) => toplam > 0 ? Math.round((deger / toplam) * 100) : 0;
+          const pPro = yuzde(p.toplamProtein);
+          const pCarb = yuzde(p.toplamKarbonhidrat);
+          const pFat = Math.max(0, 100 - pPro - pCarb); // yuvarlama farkını yağa ekle
+
+          if (toplam > 0) {
+            donut.style.background =
+              `conic-gradient(#6366f1 0% ${pPro}%, #10b981 ${pPro}% ${pPro + pCarb}%, #f59e0b ${pPro + pCarb}% 100%)`;
+          } else {
+            donut.style.background = "conic-gradient(#e2e8f0 0% 100%)";
+          }
+          document.getElementById("donutTopValue").textContent = "%" + pPro;
+          document.getElementById("legProtein").textContent = "%" + pPro;
+          document.getElementById("legCarbs").textContent = "%" + pCarb;
+          document.getElementById("legFat").textContent = "%" + (toplam > 0 ? pFat : 0);
         }
 
         // Daily Goals

@@ -3,9 +3,11 @@ package com.yzdtvbts.backend.service;
 import com.yzdtvbts.backend.dto.AiRecipeResponseDto;
 import com.yzdtvbts.backend.entity.Kullanici;
 import com.yzdtvbts.backend.entity.Recipe;
+import com.yzdtvbts.backend.exception.ApiException;
 import com.yzdtvbts.backend.repository.KullaniciRepository;
 import com.yzdtvbts.backend.repository.RecipeRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,17 +22,21 @@ public class FavoriteService {
         this.recipeRepository = recipeRepository;
     }
 
+    @Transactional
     public List<Recipe> getUserFavorites(Long userId) {
-        Kullanici kullanici = getOrCreateTestUser();
+        Kullanici kullanici = getUser(userId);
+        // Lazy koleksiyonu transaction içinde başlat
+        kullanici.getFavoriTarifler().size();
         return kullanici.getFavoriTarifler();
     }
 
+    @Transactional
     public void addFavorite(Long userId, AiRecipeResponseDto dto) {
-        Kullanici kullanici = getOrCreateTestUser();
-        
+        Kullanici kullanici = getUser(userId);
+
         Recipe recipe = new Recipe();
         recipe.setAd(dto.getYemekAdi());
-        
+
         try {
             if (dto.getHazirlikSuresi() != null) {
                 recipe.setSureDk(Integer.parseInt(dto.getHazirlikSuresi().replaceAll("[^0-9]", "")));
@@ -40,40 +46,37 @@ public class FavoriteService {
         } catch (Exception e) {
             recipe.setSureDk(0);
         }
-        
+
         if (dto.getBesinDegerleri() != null) {
-            recipe.setKalori(String.valueOf(dto.getBesinDegerleri().getKalori()));
-            recipe.setProtein(String.valueOf(dto.getBesinDegerleri().getProtein()));
-            recipe.setKarbonhidrat(String.valueOf(dto.getBesinDegerleri().getKarbonhidrat()));
-            recipe.setYag(String.valueOf(dto.getBesinDegerleri().getYag()));
+            recipe.setKalori(dto.getBesinDegerleri().getKalori());
+            recipe.setProtein(dto.getBesinDegerleri().getProtein());
+            recipe.setKarbonhidrat(dto.getBesinDegerleri().getKarbonhidrat());
+            recipe.setYag(dto.getBesinDegerleri().getYag());
         }
 
         recipe.setMalzemelerListesi(dto.getKullanilanMalzemeler());
         recipe.setAdimAdimTarif(dto.getAdimAdimTarif());
 
-        // Save recipe first
+        // Önce tarifi kaydet
         recipe = recipeRepository.save(recipe);
 
-        // Add to user favorites
+        // Kullanıcının favorilerine ekle
         kullanici.getFavoriTarifler().add(recipe);
         kullaniciRepository.save(kullanici);
     }
 
+    @Transactional
     public void removeFavorite(Long userId, Long recipeId) {
-        Kullanici kullanici = getOrCreateTestUser();
+        Kullanici kullanici = getUser(userId);
         kullanici.getFavoriTarifler().removeIf(r -> r.getId().equals(recipeId));
         kullaniciRepository.save(kullanici);
     }
 
-    private Kullanici getOrCreateTestUser() {
-        List<Kullanici> users = kullaniciRepository.findAll();
-        if (!users.isEmpty()) {
-            return users.get(0);
+    private Kullanici getUser(Long userId) {
+        if (userId == null) {
+            throw ApiException.badRequest("Kullanıcı kimliği belirtilmedi.");
         }
-        Kullanici newKullanici = new Kullanici();
-        newKullanici.setAd("Test Kullanıcısı");
-        newKullanici.setEposta("test_" + System.currentTimeMillis() + "@test.com");
-        newKullanici.setSifre("1234");
-        return kullaniciRepository.save(newKullanici);
+        return kullaniciRepository.findById(userId)
+                .orElseThrow(() -> ApiException.notFound("Kullanıcı bulunamadı."));
     }
 }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayıt Ol | AIfiyet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="panel auth-card">
+      <div class="auth-brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          <h2>AIfiyet</h2>
+          <p>Yapay Zekâ Destekli Beslenme</p>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Hesap oluştur 🚀</h1>
+      <p class="auth-subtitle">Ücretsiz kayıt ol, malzemelerini ekle ve kişisel tarifler al.</p>
+
+      <form id="registerForm" class="auth-form">
+        <div class="form-group full">
+          <label for="ad">Ad Soyad</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">👤</span>
+            <input id="ad" type="text" placeholder="Adınız Soyadınız" autocomplete="name" required />
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="eposta">E-posta</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📧</span>
+            <input id="eposta" type="email" placeholder="ornek@eposta.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="sifre">Şifre</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="sifre" type="password" placeholder="En az 6 karakter" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <p id="authMessage" class="auth-message"></p>
+
+        <button type="submit" class="primary-btn" id="registerBtn" style="width: 100%; justify-content: center; padding: 15px;">Kayıt Ol</button>
+      </form>
+
+      <p class="auth-switch">Zaten hesabın var mı? <a href="giris.html">Giriş yap</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const API_BASE = window.location.origin + "/api";
+      const form = document.getElementById("registerForm");
+      const msg = document.getElementById("authMessage");
+      const btn = document.getElementById("registerBtn");
+
+      fetch(`${API_BASE}/auth/me`).then(function (res) {
+        if (res.ok) window.location.href = "index.html";
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        msg.textContent = "";
+        msg.className = "auth-message";
+
+        const sifre = document.getElementById("sifre").value;
+        if (sifre.length < 6) {
+          msg.textContent = "Şifre en az 6 karakter olmalıdır.";
+          msg.classList.add("error");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Kaydediliyor...";
+
+        const payload = {
+          ad: document.getElementById("ad").value.trim(),
+          eposta: document.getElementById("eposta").value.trim(),
+          sifre: sifre
+        };
+
+        fetch(`${API_BASE}/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(async function (res) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.hata || data.message || "Kayıt başarısız.");
+            }
+            window.location.href = "index.html";
+          })
+          .catch(function (err) {
+            msg.textContent = err.message;
+            msg.classList.add("error");
+            btn.disabled = false;
+            btn.textContent = "Kayıt Ol";
+          });
+      });
+    });
+  </script>
+</body>
+</html>

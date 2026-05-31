@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giriş Yap | AIfiyet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="panel auth-card">
+      <div class="auth-brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          <h2>AIfiyet</h2>
+          <p>Yapay Zekâ Destekli Beslenme</p>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Tekrar hoş geldin 👋</h1>
+      <p class="auth-subtitle">Hesabına giriş yaparak beslenme takibine devam et.</p>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group full">
+          <label for="eposta">E-posta</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📧</span>
+            <input id="eposta" type="email" placeholder="ornek@eposta.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="sifre">Şifre</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="sifre" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+        </div>
+
+        <p id="authMessage" class="auth-message"></p>
+
+        <button type="submit" class="primary-btn" id="loginBtn" style="width: 100%; justify-content: center; padding: 15px;">Giriş Yap</button>
+      </form>
+
+      <p class="auth-switch">Hesabın yok mu? <a href="kayit.html">Hemen kayıt ol</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const API_BASE = window.location.origin + "/api";
+      const form = document.getElementById("loginForm");
+      const msg = document.getElementById("authMessage");
+      const btn = document.getElementById("loginBtn");
+
+      // Zaten giriş yapılmışsa panele yönlendir
+      fetch(`${API_BASE}/auth/me`).then(function (res) {
+        if (res.ok) window.location.href = "index.html";
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        msg.textContent = "";
+        msg.className = "auth-message";
+        btn.disabled = true;
+        btn.textContent = "Giriş yapılıyor...";
+
+        const payload = {
+          eposta: document.getElementById("eposta").value.trim(),
+          sifre: document.getElementById("sifre").value
+        };
+
+        fetch(`${API_BASE}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(async function (res) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.hata || data.message || "Giriş başarısız.");
+            }
+            window.location.href = "index.html";
+          })
+          .catch(function (err) {
+            msg.textContent = err.message;
+            msg.classList.add("error");
+            btn.disabled = false;
+            btn.textContent = "Giriş Yap";
+          });
+      });
+    });
+  </script>
+</body>
+</html>

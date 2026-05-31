@@ -9,6 +9,7 @@ public class DashboardDto {
     private int totalFavorites;
     private int activeIngredients;
     private int averageCalories;
+    private int healthScore; // Son 7 gündeki takip düzenliliği (%)
     
     // Day Name -> (Protein, Carbs)
     private List<DailyMacroDto> weeklyMacros;
@@ -30,6 +31,9 @@ public class DashboardDto {
 
     public int getAverageCalories() { return averageCalories; }
     public void setAverageCalories(int averageCalories) { this.averageCalories = averageCalories; }
+
+    public int getHealthScore() { return healthScore; }
+    public void setHealthScore(int healthScore) { this.healthScore = healthScore; }
 
     public List<DailyMacroDto> getWeeklyMacros() { return weeklyMacros; }
     public void setWeeklyMacros(List<DailyMacroDto> weeklyMacros) { this.weeklyMacros = weeklyMacros; }

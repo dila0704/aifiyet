@@ -13,7 +13,7 @@
       <div class="brand">
         <div class="brand-icon">🥗</div>
         <div>
-          <h2>NutriChef AI</h2>
+          <h2>AIfiyet</h2>
           <p>Malzeme Yönetimi</p>
         </div>
       </div>
@@ -24,24 +24,15 @@
         <a href="favoriler.html">Favoriler</a>
         <a href="profil.html">Profil</a>
       </nav>
-
-      <div class="sidebar-note">
-        <h4>Bu ekran ne yapar?</h4>
-        <p>
-          Kullanıcı elindeki malzemeleri sisteme ekler, listeler, düzenler ve
-          tarif önerisi akışına hazır hale getirir.
-        </p>
-      </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
         <div>
-          <span class="breadcrumb">Malzeme Yönetimi / Kullanıcı Girişi / Ön Yüz</span>
+          <span class="breadcrumb">AIfiyet / Malzeme Yönetimi</span>
           <h1>Malzeme Giriş ve Yönetim Paneli</h1>
           <p>
-            Kullanıcı elindeki ürünleri ekler, filtreler, düzenler ve tarif önerisi
-            süreci için hazır hale getirir.
+            Elindeki ürünleri ekle, filtrele ve tarif önerisi için hazır hale getir.
           </p>
         </div>
       </header>
@@ -160,34 +151,10 @@
               </div>
 
               <div class="form-group">
-                <label for="quantityNote">Ek Not</label>
-                <div class="input-icon-wrap">
-                  <span class="input-icon">📝</span>
-                  <input id="quantityNote" type="text" placeholder="Örn: Yarım paket, açık ürün" />
-                </div>
-              </div>
-
-              <div class="form-group full">
                 <label for="tags">Etiketler</label>
                 <div class="input-icon-wrap">
                   <span class="input-icon">🏷️</span>
-                  <input id="tags" type="text" placeholder="Örn: vegan, kahvaltılık, glutensiz" />
-                </div>
-              </div>
-
-              <div class="form-group full">
-                <label for="ingredientImage">Malzeme Görseli</label>
-                <div class="input-icon-wrap file-wrap">
-                  <span class="input-icon">🖼️</span>
-                  <input id="ingredientImage" type="file" />
-                </div>
-              </div>
-
-              <div class="form-group full">
-                <label for="note">Açıklama</label>
-                <div class="input-icon-wrap textarea-wrap">
-                  <span class="input-icon textarea-icon">💬</span>
-                  <textarea id="note" placeholder="Örn: Organik ürün, kahvaltıda kullanılabilir"></textarea>
+                  <input id="tags" type="text" placeholder="Örn: vegan, kahvaltılık" />
                 </div>
               </div>
             </div>
@@ -263,59 +230,11 @@
                 </tr>
               </thead>
               <tbody id="ingredientTableBody">
-                <tr>
-                  <td>Domates</td>
-                  <td>Sebze</td>
-                  <td>4 Adet</td>
-                  <td>Buzdolabı</td>
-                  <td>2026-04-12</td>
-                  <td><span class="tag">salata için</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="mini-btn" type="button">Düzenle</button>
-                      <button class="mini-btn danger-btn" type="button">Sil</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Yulaf</td>
-                  <td>Tahıl</td>
-                  <td>500 Gram</td>
-                  <td>Kiler</td>
-                  <td>2026-05-25</td>
-                  <td><span class="tag">kahvaltılık</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="mini-btn" type="button">Düzenle</button>
-                      <button class="mini-btn danger-btn" type="button">Sil</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Süt</td>
-                  <td>Süt Ürünü</td>
-                  <td>1 Litre</td>
-                  <td>Buzdolabı</td>
-                  <td>2026-04-08</td>
-                  <td><span class="tag">kahvaltı</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="mini-btn" type="button">Düzenle</button>
-                      <button class="mini-btn danger-btn" type="button">Sil</button>
-                    </div>
-                  </td>
-                </tr>
+                <!-- JS tarafından doldurulacak -->
               </tbody>
             </table>
           </div>
 
-          <div class="bottom-note">
-            <h4>Frontend Notu</h4>
-            <p>
-              Bu arayüz yalnızca malzeme girişini ve yönetimini sağlar.
-              Tarif üretme işlemi backend/API entegrasyonu ile çalışacaktır.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -329,9 +248,9 @@
               <span class="visual-icon">🍲</span>
             </div>
             <div class="recipe-title-wrap">
-              <span class="panel-badge purple-badge">✨ NutriChef AI Önerisi</span>
-              <h2 id="aiRecipeTitle">Fırınlanmış Baharatlı Somon ve Kış Sebzeleri</h2>
-              <p>Elindeki malzemelerle <strong>%90 eşleşme</strong> sağlandı!</p>
+              <span class="panel-badge purple-badge">✨ AIfiyet Önerisi</span>
+              <h2 id="aiRecipeTitle">Tarif hazırlanıyor...</h2>
+              <p>Elindeki malzemelere göre özel olarak hazırlandı.</p>
             </div>
           </div>
 
@@ -391,6 +310,7 @@
     </main>
   </div>
 
+  <script src="auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

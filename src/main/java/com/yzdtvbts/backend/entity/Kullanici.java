@@ -1,6 +1,8 @@
 package com.yzdtvbts.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -18,6 +20,7 @@ public class Kullanici {
     private String eposta;
 
     @Column(nullable = false)
+    @JsonIgnore
     private String sifre;
 
     // Kilit Nokta: Çoka Çok (Many-to-Many) İlişki ve Köprü Tablosu
@@ -27,7 +30,7 @@ public class Kullanici {
             joinColumns = @JoinColumn(name = "kullanici_id"), // Bu tablonun (Kullanici) köprüdeki kolon adı
             inverseJoinColumns = @JoinColumn(name = "tarif_id") // Karşı tablonun (Recipe) köprüdeki kolon adı
     )
-    private List<Recipe> favoriTarifler;
+    private List<Recipe> favoriTarifler = new ArrayList<>();
 
     // --- GETTER VE SETTER METOTLARI ---
 
