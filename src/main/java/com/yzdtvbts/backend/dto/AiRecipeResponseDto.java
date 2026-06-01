@@ -9,7 +9,7 @@ public class AiRecipeResponseDto {
     private List<String> adimAdimTarif;
     private String hazirlikSuresi;
     private BesinDegerleri besinDegerleri;
-    private String hata; // Yapay zeka hata döndürürse diye
+    private String hata;
 
     public String getYemekAdi() { return yemekAdi; }
     public void setYemekAdi(String yemekAdi) { this.yemekAdi = yemekAdi; }

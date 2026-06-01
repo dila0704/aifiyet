@@ -18,7 +18,7 @@ public class DailyNutritionLog {
     @Column(nullable = false)
     private LocalDate tarih;
 
-    private String ogunTipi; // Kahvaltı, Öğle, Akşam, Ara Öğün
+    private String ogunTipi;
 
     @ManyToOne
     @JoinColumn(name = "recipe_id")

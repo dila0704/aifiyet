@@ -4,7 +4,6 @@ public class StatsResponseDto {
     private long toplamTarif;
     private String enCokKullanilanMalzeme;
 
-    // --- GETTER VE SETTER METOTLARI ---
 
     public long getToplamTarif() {
         return toplamTarif;

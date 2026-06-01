@@ -1,7 +1,4 @@
 services:
-  # ==========================================
-  # PostgreSQL Veritabanı
-  # ==========================================
   db:
     image: postgres:16-alpine
     container_name: beslenme-db
@@ -23,9 +20,6 @@ services:
     networks:
       - beslenme-network
 
-  # ==========================================
-  # Spring Boot Uygulaması
-  # ==========================================
   app:
     build:
       context: .

@@ -6,16 +6,11 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-/**
- * Korumalı API uçlarına yalnızca giriş yapmış kullanıcıların erişmesini sağlar.
- * Oturum yoksa 401 (Unauthorized) JSON yanıtı döner.
- */
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        // CORS pre-flight isteklerine izin ver
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }

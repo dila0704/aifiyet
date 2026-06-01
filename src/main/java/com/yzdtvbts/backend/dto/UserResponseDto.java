@@ -2,9 +2,6 @@ package com.yzdtvbts.backend.dto;
 
 import com.yzdtvbts.backend.entity.Kullanici;
 
-/**
- * Kullanıcı bilgisini istemciye dönerken şifre gibi hassas alanları dışarıda bırakır.
- */
 public class UserResponseDto {
 
     private Long id;

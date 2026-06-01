@@ -25,7 +25,6 @@ public class FavoriteService {
     @Transactional
     public List<Recipe> getUserFavorites(Long userId) {
         Kullanici kullanici = getUser(userId);
-        // Lazy koleksiyonu transaction içinde başlat
         kullanici.getFavoriTarifler().size();
         return kullanici.getFavoriTarifler();
     }
@@ -57,10 +56,8 @@ public class FavoriteService {
         recipe.setMalzemelerListesi(dto.getKullanilanMalzemeler());
         recipe.setAdimAdimTarif(dto.getAdimAdimTarif());
 
-        // Önce tarifi kaydet
         recipe = recipeRepository.save(recipe);
 
-        // Kullanıcının favorilerine ekle
         kullanici.getFavoriTarifler().add(recipe);
         kullaniciRepository.save(kullanici);
     }

@@ -15,27 +15,21 @@ public class TarifUreticiServiceTest {
 
     @Test
     public void malzemelerBosVerildiginde_HataMesajiDonmeli() {
-        // 1. Arrange (Hazırlık)
         TarifUreticiService servis = new TarifUreticiService();
-        List<String> bosMalzemeListesi = new ArrayList<>(); // İçi boş bir liste
+        List<String> bosMalzemeListesi = new ArrayList<>();
 
-        // 2. Act (Eylem)
         AiRecipeResponseDto sonuc = servis.malzemelerdenTarifUret(bosMalzemeListesi);
 
-        // 3. Assert (Doğrulama)
         assertNotNull(sonuc, "Servis null dönmemelidir!");
         assertEquals(BEKLENEN_HATA, sonuc.getHata(), "Boş liste verildiğinde sistem uyarı vermelidir!");
     }
 
     @Test
     public void malzemelerNullVerildiginde_HataMesajiDonmeli() {
-        // 1. Arrange (Hazırlık)
         TarifUreticiService servis = new TarifUreticiService();
 
-        // 2. Act (Eylem)
         AiRecipeResponseDto sonuc = servis.malzemelerdenTarifUret(null);
 
-        // 3. Assert (Doğrulama)
         assertNotNull(sonuc, "Servis null dönmemelidir!");
         assertEquals(BEKLENEN_HATA, sonuc.getHata(), "Null değer verildiğinde sistem uyarı vermelidir!");
     }

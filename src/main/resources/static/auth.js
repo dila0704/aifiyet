@@ -1,9 +1,3 @@
-/* ============================================================
- * auth.js — Oturum yönetimi (korumalı sayfalarda kullanılır)
- *  - Sayfa açılışında oturum kontrol eder, yoksa giriş sayfasına yönlendirir
- *  - Sidebar'a kullanıcı bilgisi ve "Çıkış Yap" butonu ekler
- *  - window.AUTH ve "auth:ready" olayı ile uygulamaya kullanıcıyı sağlar
- * ============================================================ */
 (function () {
   const API_BASE = window.location.origin + "/api";
 
@@ -11,7 +5,6 @@
     try {
       await fetch(`${API_BASE}/auth/logout`, { method: "POST" });
     } catch (e) {
-      /* yoksay */
     }
     window.location.href = "giris.html";
   }
@@ -20,7 +13,6 @@
     getUser: () => window.CURRENT_USER || null,
     getUserId: () => (window.CURRENT_USER ? window.CURRENT_USER.id : null),
     logout: logout,
-    // 401 durumunda otomatik girişe yönlendiren fetch sarmalayıcı
     fetch: async function (url, opts) {
       const res = await fetch(url, opts);
       if (res.status === 401) {
@@ -67,14 +59,12 @@
 
     window.CURRENT_USER = user;
 
-    // İsim alanlarını doldur
     document.querySelectorAll("#userName, [data-user-name]").forEach(function (el) {
       el.textContent = user.ad;
     });
 
     injectUserBox(user);
 
-    // Uygulama scriptlerine kullanıcının hazır olduğunu bildir
     document.dispatchEvent(new CustomEvent("auth:ready", { detail: user }));
   }
 

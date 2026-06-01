@@ -36,7 +36,7 @@ public class NutritionService {
         log.setTarih(LocalDate.now());
         log.setOgunTipi(ogunTipi);
         log.setTuketilenTarif(recipe);
-        
+
         try { log.setAlinanKalori(recipe.getKalori() != null ? Integer.parseInt(recipe.getKalori().replaceAll("[^0-9]", "")) : 0); } catch (Exception e) { log.setAlinanKalori(0); }
         try { log.setAlinanProtein(recipe.getProtein() != null ? Double.parseDouble(recipe.getProtein().replaceAll("[^0-9.]", "")) : 0); } catch (Exception e) { log.setAlinanProtein(0); }
         try { log.setAlinanKarbonhidrat(recipe.getKarbonhidrat() != null ? Double.parseDouble(recipe.getKarbonhidrat().replaceAll("[^0-9.]", "")) : 0); } catch (Exception e) { log.setAlinanKarbonhidrat(0); }
@@ -48,22 +48,22 @@ public class NutritionService {
     public DailyNutritionSummaryDto getDailySummary(Long userId, LocalDate date) {
         List<DailyNutritionLog> logs = dailyLogRepository.findByKullaniciIdAndTarih(userId, date);
         DailyNutritionSummaryDto summary = new DailyNutritionSummaryDto();
-        
+
         int kalori = 0;
         double protein = 0, karb = 0, yag = 0;
-        
+
         for (DailyNutritionLog log : logs) {
             kalori += log.getAlinanKalori();
             protein += log.getAlinanProtein();
             karb += log.getAlinanKarbonhidrat();
             yag += log.getAlinanYag();
         }
-        
+
         summary.setToplamKalori(kalori);
         summary.setToplamProtein(protein);
         summary.setToplamKarbonhidrat(karb);
         summary.setToplamYag(yag);
-        
+
         return summary;
     }
 }

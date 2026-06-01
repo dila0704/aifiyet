@@ -9,10 +9,6 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Tüm REST controller'lar için merkezi hata yönetimi.
- * İstemciye stack-trace yerine düzgün JSON hata gövdesi döner.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -37,7 +33,7 @@ public class GlobalExceptionHandler {
         body.put("timestamp", LocalDateTime.now().toString());
         body.put("status", status.value());
         body.put("error", status.getReasonPhrase());
-        body.put("hata", message); // Frontend "hata" alanını okuyor
+        body.put("hata", message);
         body.put("message", message);
         return ResponseEntity.status(status).body(body);
     }

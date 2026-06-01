@@ -1,16 +1,11 @@
-// auth.js oturumu doğruladıktan sonra "auth:ready" olayını tetikler ve
-// giriş yapan gerçek kullanıcıyı (id, ad, eposta) detay olarak gönderir.
 document.addEventListener("auth:ready", function(authEvent) {
   const API_BASE = window.location.origin + "/api";
-  const USER_ID = authEvent.detail.id; // Giriş yapan gerçek kullanıcı
-  
-  // --------------------------------------------------
-  // 1. INGREDIENT MANAGEMENT (index.html)
-  // --------------------------------------------------
+  const USER_ID = authEvent.detail.id;
+
   const form = document.getElementById("ingredientForm");
   const tableBody = document.getElementById("ingredientTableBody");
   const message = document.getElementById("message");
-  
+
   if (tableBody) {
     loadIngredients();
   }
@@ -25,7 +20,7 @@ document.addEventListener("auth:ready", function(authEvent) {
       const storage = document.getElementById("storage").value;
       const expiryDate = document.getElementById("expiryDate").value;
       const tags = document.getElementById("tags").value.trim();
-      
+
       if (!ingredientName) return;
 
       const payload = {
@@ -76,13 +71,12 @@ document.addEventListener("auth:ready", function(authEvent) {
           tableBody.appendChild(tr);
         });
 
-        // İstatistikleri (Overview Cards) Güncelle
         if (document.getElementById("stat-total")) {
             document.getElementById("stat-total").textContent = data.length;
             const uniqueCategories = new Set(data.map(i => i.category).filter(c => c)).size;
             document.getElementById("stat-categories").textContent = uniqueCategories;
             document.getElementById("stat-selected").textContent = data.length;
-            document.getElementById("stat-new").textContent = data.filter(i => i.tags && i.tags.toLowerCase().includes("yeni")).length || Math.min(3, data.length); // mock if no "yeni" tag
+            document.getElementById("stat-new").textContent = data.filter(i => i.tags && i.tags.toLowerCase().includes("yeni")).length || Math.min(3, data.length);
         }
       });
   }
@@ -97,11 +91,8 @@ document.addEventListener("auth:ready", function(authEvent) {
     });
   }
 
-  // --------------------------------------------------
-  // 2. AI RECIPE GENERATION & FAVORITES (index.html)
-  // --------------------------------------------------
   const btnGenerateRecipe = document.getElementById("btnGenerateRecipe");
-  let currentAiRecipe = null; // Son üretilen tarifi hafızada tut
+  let currentAiRecipe = null;
 
   if (btnGenerateRecipe) {
     btnGenerateRecipe.addEventListener("click", function() {
@@ -113,9 +104,9 @@ document.addEventListener("auth:ready", function(authEvent) {
             alert("Lütfen önce malzeme ekleyin!");
             return;
           }
-          
+
           btnGenerateRecipe.textContent = "Üretiliyor...";
-          
+
           fetch(`${API_BASE}/tarifler/uret`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -142,9 +133,9 @@ document.addEventListener("auth:ready", function(authEvent) {
   function showRecipeModal(data) {
     const modal = document.getElementById("recipeModalOverlay");
     if (!modal) return;
-    
+
     document.getElementById("aiRecipeTitle").textContent = data.yemekAdi;
-    
+
     const metas = modal.querySelectorAll(".meta-item strong");
     if (metas.length >= 3 && data.besinDegerleri) {
       metas[0].textContent = data.hazirlikSuresi;
@@ -156,7 +147,7 @@ document.addEventListener("auth:ready", function(authEvent) {
     if (ingList && data.kullanilanMalzemeler) {
       ingList.innerHTML = data.kullanilanMalzemeler.map(m => `<li><span class="check-icon">✔️</span> ${m}</li>`).join("");
     }
-    
+
     const stepList = modal.querySelector(".recipe-instructions-list ol");
     if (stepList && data.adimAdimTarif) {
       stepList.innerHTML = data.adimAdimTarif.map(s => `<li>${s}</li>`).join("");
@@ -176,7 +167,7 @@ document.addEventListener("auth:ready", function(authEvent) {
   if (btnRegenerate) {
     btnRegenerate.addEventListener("click", () => {
       document.getElementById("recipeModalOverlay").style.display = "none";
-      btnGenerateRecipe.click(); // Programmatically click the generate button again
+      btnGenerateRecipe.click();
     });
   }
 
@@ -200,11 +191,8 @@ document.addEventListener("auth:ready", function(authEvent) {
     });
   }
 
-  // --------------------------------------------------
-  // 3. FAVORITES PAGE (favoriler.html)
-  // --------------------------------------------------
   const favoritesGrid = document.getElementById("favoritesGrid");
-  let favoriteRecipes = []; // Detay modalı için tariflerin hafızada tutulması
+  let favoriteRecipes = [];
   if (favoritesGrid) {
     fetch(`${API_BASE}/favorites?userId=${USER_ID}`)
       .then(res => res.json())
@@ -245,7 +233,6 @@ document.addEventListener("auth:ready", function(authEvent) {
       });
   }
 
-  // Favori tarif detay modalını doldur ve göster
   window.showFavDetail = function(id) {
     const recipe = favoriteRecipes.find(r => r.id === id);
     const modal = document.getElementById("recipeModal");
@@ -286,9 +273,6 @@ document.addEventListener("auth:ready", function(authEvent) {
       .then(() => location.reload());
   };
 
-  // --------------------------------------------------
-  // 4. DASHBOARD / PROFILE (profil.html)
-  // --------------------------------------------------
   const kpiRecipes = document.getElementById("kpi-recipes");
   if (kpiRecipes) {
     fetch(`${API_BASE}/dashboard/summary?userId=${USER_ID}`)
@@ -297,19 +281,16 @@ document.addEventListener("auth:ready", function(authEvent) {
         if (document.getElementById("userName")) {
             document.getElementById("userName").textContent = data.userName;
         }
-        // KPIs
         document.getElementById("kpi-recipes").textContent = data.totalFavorites;
         document.getElementById("kpi-ingredients").textContent = data.activeIngredients;
         document.getElementById("kpi-calories").textContent = data.averageCalories;
         document.getElementById("kpi-calories-bar").style.width = Math.min((data.averageCalories / 2000) * 100, 100) + "%";
 
-        // Sağlıklı Seçim Skoru (haftalık takip düzenliliği)
         const healthEl = document.getElementById("kpi-health");
         const healthBar = document.getElementById("kpi-health-bar");
         if (healthEl) healthEl.textContent = "%" + (data.healthScore || 0);
         if (healthBar) healthBar.style.width = Math.min(data.healthScore || 0, 100) + "%";
-        
-        // Critical Stock Table
+
         const stockTable = document.getElementById("criticalStockTable");
         if (data.criticalStock) {
           stockTable.innerHTML = data.criticalStock.map(i => `
@@ -322,7 +303,6 @@ document.addEventListener("auth:ready", function(authEvent) {
           `).join("");
         }
 
-        // Bugünkü Makro Dağılımı (Donut) — gerçek verilere göre
         const donut = document.getElementById("macroDonut");
         if (donut && data.dailyProgress) {
           const p = data.dailyProgress;
@@ -330,7 +310,7 @@ document.addEventListener("auth:ready", function(authEvent) {
           const yuzde = (deger) => toplam > 0 ? Math.round((deger / toplam) * 100) : 0;
           const pPro = yuzde(p.toplamProtein);
           const pCarb = yuzde(p.toplamKarbonhidrat);
-          const pFat = Math.max(0, 100 - pPro - pCarb); // yuvarlama farkını yağa ekle
+          const pFat = Math.max(0, 100 - pPro - pCarb);
 
           if (toplam > 0) {
             donut.style.background =
@@ -344,7 +324,6 @@ document.addEventListener("auth:ready", function(authEvent) {
           document.getElementById("legFat").textContent = "%" + (toplam > 0 ? pFat : 0);
         }
 
-        // Daily Goals
         const goalsList = document.getElementById("dailyGoalsList");
         if (data.dailyProgress) {
           const p = data.dailyProgress;
@@ -364,7 +343,6 @@ document.addEventListener("auth:ready", function(authEvent) {
           `;
         }
 
-        // Weekly Chart
         const chartGrid = document.getElementById("weeklyChartGrid");
         if (data.weeklyMacros && data.weeklyMacros.length > 0) {
           chartGrid.innerHTML = data.weeklyMacros.map(m => `

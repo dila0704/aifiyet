@@ -53,10 +53,9 @@ public class TarifUreticiService {
 
                 if (!textNode.isMissingNode()) {
                     String aiResponseText = textNode.asText();
-                    
-                    // Gemini bazen cevabı markdown kodu ```json ... ``` içinde döner, bunları temizleyelim
+
                     aiResponseText = aiResponseText.replaceAll("(?s)```json(.*?)```", "$1").trim();
-                    
+
                     try {
                         return objectMapper.readValue(aiResponseText, AiRecipeResponseDto.class);
                     } catch (Exception parseEx) {

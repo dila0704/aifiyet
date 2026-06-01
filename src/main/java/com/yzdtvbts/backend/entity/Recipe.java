@@ -19,7 +19,6 @@ public class Recipe {
     @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Kullanici> favorileyenKullanicilar;
 
-    // YENİ EKLENEN KISIM: Tarif ile Malzeme arasındaki bağlantı
     @ManyToMany
     @JoinTable(
             name = "recipe_ingredients",
@@ -43,7 +42,6 @@ public class Recipe {
     private String karbonhidrat;
     private String yag;
 
-    // --- GETTER VE SETTER METOTLARI ---
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

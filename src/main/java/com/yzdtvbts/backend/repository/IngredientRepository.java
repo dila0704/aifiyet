@@ -10,7 +10,6 @@ import java.util.List;
 @Repository
 public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 
-    // Yalnızca ilgili kullanıcıya ait malzemeleri getir
     List<Ingredient> findByKullaniciIdOrderByIdDesc(Long kullaniciId);
 
     @Query(value = "SELECT i.* FROM ingredients i " +

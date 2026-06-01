@@ -46,7 +46,6 @@ public class IngredientService {
         Ingredient ingredient = ingredientRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Malzeme bulunamadı."));
 
-        // Kullanıcı yalnızca kendi malzemesini silebilir
         if (ingredient.getKullanici() == null || !ingredient.getKullanici().getId().equals(userId)) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Bu malzemeyi silme yetkiniz yok.");
         }

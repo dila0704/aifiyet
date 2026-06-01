@@ -23,16 +23,14 @@ public class Kullanici {
     @JsonIgnore
     private String sifre;
 
-    // Kilit Nokta: Çoka Çok (Many-to-Many) İlişki ve Köprü Tablosu
     @ManyToMany
     @JoinTable(
-            name = "kullanici_favori_tarifler", // Spring Boot'un otomatik açacağı 3. tablonun adı
-            joinColumns = @JoinColumn(name = "kullanici_id"), // Bu tablonun (Kullanici) köprüdeki kolon adı
-            inverseJoinColumns = @JoinColumn(name = "tarif_id") // Karşı tablonun (Recipe) köprüdeki kolon adı
+            name = "kullanici_favori_tarifler",
+            joinColumns = @JoinColumn(name = "kullanici_id"),
+            inverseJoinColumns = @JoinColumn(name = "tarif_id")
     )
     private List<Recipe> favoriTarifler = new ArrayList<>();
 
-    // --- GETTER VE SETTER METOTLARI ---
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -46,7 +44,6 @@ public class Kullanici {
     public String getSifre() { return sifre; }
     public void setSifre(String sifre) { this.sifre = sifre; }
 
-    // Yeni eklenen listemizin metotları
     public List<Recipe> getFavoriTarifler() { return favoriTarifler; }
     public void setFavoriTarifler(List<Recipe> favoriTarifler) { this.favoriTarifler = favoriTarifler; }
 }

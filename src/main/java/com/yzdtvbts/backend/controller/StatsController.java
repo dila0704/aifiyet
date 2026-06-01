@@ -13,14 +13,10 @@ public class StatsController {
 
     private final StatsService statsService;
 
-    // Dependency Injection
     public StatsController(StatsService statsService) {
         this.statsService = statsService;
     }
 
-    /**
-     * Kullanım (GET): http://localhost:8080/api/istatistikler
-     */
     @GetMapping
     public ResponseEntity<StatsResponseDto> getIstatistikler() {
         return ResponseEntity.ok(statsService.getIstatistikler());

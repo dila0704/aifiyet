@@ -16,9 +16,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                // Tüm API uçlarını koru...
                 .addPathPatterns("/api/**")
-                // ...ancak giriş/kayıt uçlarını hariç tut
                 .excludePathPatterns("/api/auth/**");
     }
 }

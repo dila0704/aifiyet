@@ -9,15 +9,12 @@ public class DashboardDto {
     private int totalFavorites;
     private int activeIngredients;
     private int averageCalories;
-    private int healthScore; // Son 7 gündeki takip düzenliliği (%)
-    
-    // Day Name -> (Protein, Carbs)
+    private int healthScore;
+
     private List<DailyMacroDto> weeklyMacros;
-    
-    // Ingredients that are running low
+
     private List<Ingredient> criticalStock;
-    
-    // Today's goals progress
+
     private DailyNutritionSummaryDto dailyProgress;
 
     public String getUserName() { return userName; }

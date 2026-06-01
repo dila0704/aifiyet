@@ -21,11 +21,11 @@ public class RecipeController {
     @PostMapping("/uret")
     public ResponseEntity<AiRecipeResponseDto> tarifUret(@RequestBody List<String> kullaniciMalzemeleri) {
         AiRecipeResponseDto aiRecipe = tarifUreticiService.malzemelerdenTarifUret(kullaniciMalzemeleri);
-        
+
         if (aiRecipe.getHata() != null) {
             return ResponseEntity.badRequest().body(aiRecipe);
         }
-        
+
         return ResponseEntity.ok(aiRecipe);
     }
 }

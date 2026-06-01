@@ -12,20 +12,16 @@ public class StatsService {
     private final RecipeRepository recipeRepository;
     private final IngredientRepository ingredientRepository;
 
-    // Dependency Injection
     public StatsService(RecipeRepository recipeRepository, IngredientRepository ingredientRepository) {
         this.recipeRepository = recipeRepository;
         this.ingredientRepository = ingredientRepository;
     }
 
     public StatsResponseDto getIstatistikler() {
-        // 1. Toplam tarif sayısını hazır metotla çek
         long totalRecipes = recipeRepository.count();
 
-        // 2. En çok kullanılan malzemeyi özel SQL sorgumuzla çek
         Ingredient topIngredient = ingredientRepository.findEnCokKullanilanMalzeme();
 
-        // 3. Verileri DTO paketine doldur
         StatsResponseDto dto = new StatsResponseDto();
         dto.setToplamTarif(totalRecipes);
 

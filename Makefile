@@ -1,6 +1,3 @@
-# ==========================================
-# Beslenme Takip Sistemi - Makefile
-# ==========================================
 
 .PHONY: help up down restart build rebuild logs logs-app logs-db \
         ps shell-app shell-db db-cli clean clean-all \
@@ -8,9 +5,6 @@
 
 .DEFAULT_GOAL := help
 
-# ==========================================
-# Yardım
-# ==========================================
 
 help: ## Tüm komutları listele
 	@echo ""
@@ -21,9 +15,6 @@ help: ## Tüm komutları listele
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 
-# ==========================================
-# Docker - Temel
-# ==========================================
 
 up: env ## Tüm servisleri başlat
 	docker compose up -d
@@ -41,9 +32,6 @@ rebuild: ## Sıfırdan build et (cache olmadan)
 	docker compose build --no-cache
 	docker compose up -d
 
-# ==========================================
-# Docker - İzleme
-# ==========================================
 
 logs: ## Tüm servislerin loglarını göster
 	docker compose logs -f
@@ -57,9 +45,6 @@ logs-db: ## Sadece veritabanı loglarını göster
 ps: ## Çalışan container'ları listele
 	docker compose ps
 
-# ==========================================
-# Docker - Erişim
-# ==========================================
 
 shell-app: ## Uygulama container'ına bağlan
 	docker compose exec app sh
@@ -70,9 +55,6 @@ shell-db: ## Veritabanı container'ına bağlan
 db-cli: ## PostgreSQL CLI'a bağlan
 	docker compose exec db psql -U $${DB_USERNAME:-postgres} -d $${DB_NAME:-beslenme_db}
 
-# ==========================================
-# Docker - Temizlik
-# ==========================================
 
 clean: ## Container'ları durdur ve kaldır
 	docker compose down --remove-orphans
@@ -84,9 +66,6 @@ clean-all: ## Her şeyi sil (volume dahil - VERİLER SİLİNİR!)
 		docker compose down -v --remove-orphans || \
 		echo "İptal edildi."
 
-# ==========================================
-# Ortam
-# ==========================================
 
 env: ## .env dosyasını oluştur (yoksa)
 	@if [ ! -f .env ]; then \
@@ -94,9 +73,6 @@ env: ## .env dosyasını oluştur (yoksa)
 		echo "\033[32m✓ .env dosyası oluşturuldu. Değerleri düzenleyin: nano .env\033[0m"; \
 	fi
 
-# ==========================================
-# Lokal Geliştirme (Docker'sız)
-# ==========================================
 
 dev: ## Uygulamayı lokal olarak çalıştır
 	./mvnw spring-boot:run

@@ -2,10 +2,6 @@ package com.yzdtvbts.backend.exception;
 
 import org.springframework.http.HttpStatus;
 
-/**
- * İstemciye anlamlı bir HTTP durum kodu ve mesaj döndürmek için kullanılan
- * uygulama seviyesi istisna.
- */
 public class ApiException extends RuntimeException {
 
     private final HttpStatus status;

@@ -21,7 +21,6 @@ public class Ingredient {
     private String expiryDate;
     private String tags;
 
-    // Her malzeme, onu ekleyen kullanıcıya aittir (kullanıcıya özel listeleme için)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "kullanici_id")
     @JsonIgnore
