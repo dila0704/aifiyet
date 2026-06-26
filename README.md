@@ -144,4 +144,6 @@ Seni giriş ekranına yönlendirir; kayıt olup kullanmaya başlayabilirsin.
 ---
 
 ## 📌 Not
-Bu proje, Yazılım Mühendisliği dersi kapsamında Agile metodolojiler kullanılarak takım çalışmasıyla geliştirilmektedir.
+Bu proje, Yazılım Mühendisliği dersi kapsamında Agile metodolojiler kullanılarak takım çalışmasıyla geliştirilmiştir.
+
+> ✅ **Durum:** Proje tamamlanmıştır. Yukarıda listelenen tüm özellikler çalışır durumdadır.
